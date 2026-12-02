@@ -1,0 +1,1 @@
+Upload index.html and all six milky-photo-*.jpeg files together into the root of your GitHub repository. Do not upload only the ZIP. Keep filenames unchanged. Then commit changes. The page is responsive for Android, iPhone, tablets and computers.

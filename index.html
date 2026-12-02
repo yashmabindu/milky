@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Milky 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#240b36,#70245e,#e76ba5);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 75px 15px 45px;
+}
+
+h1 {
+  font-size: clamp(42px,9vw,75px);
+  color: #ffd5ec;
+  text-shadow: 0 0 20px #ff8bc7;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  to { text-shadow: 0 0 35px #fff; }
+}
+
+h2 { color: #ffd2eb; }
+
+p {
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
+  margin: 12px;
+  background: #ffb2d9;
+  color: #501b43;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover { background: white; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr));
+  gap: 18px;
+  padding: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.gallery img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border: 4px solid #ffd0e8;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px #0005;
+  transition: transform .3s;
+}
+
+.gallery img:hover { transform: scale(1.04); }
+
+.message {
+  background: #ffffff18;
+  border: 1px solid #ffffff55;
+  border-radius: 25px;
+  padding: 30px;
+  margin: 35px auto;
+  max-width: 750px;
+  width: 90%;
+}
+
+#letter { display: none; }
+
+footer {
+  padding: 35px;
+  color: #ffd5ec;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+  header { padding: 55px 14px 35px; }
+  .gallery { padding: 16px; gap: 14px; }
+  .gallery img { height: auto; max-height: 75vh; object-fit: contain; }
+  button { min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div style="font-size:45px">🎂 🎀 🦋</div>
+  <h1>Happy Birthday!</h1>
+  <h1>Milky 💗</h1>
+  <p>A beautiful day for a beautiful soul ✨</p>
+  <button onclick="celebrate()">🎉 Celebrate!</button>
+  <button onclick="showLetter()">💌 Open Your Letter</button>
+</header>
+
+<section class="message" id="letter">
+  <h2>Dear Milky 💕</h2>
+  <p>
+    Happy Birthday to you!
+    May your days be filled with happiness,
+    your dreams turn into reality,
+    and your life be full of wonderful memories.
+  </p>
+  <p>
+    Keep smiling, keep shining and always
+    believe in yourself.
+  </p>
+  <h2>Lots of love! 💗</h2>
+</section>
+
+<h2>📸 Beautiful Memories 📸</h2>
+
+<div class="gallery">
+  <img src="milky-photo-1.jpeg">
+  <img src="milky-photo-2.jpeg">
+  <img src="milky-photo-3.jpeg">
+  <img src="milky-photo-4.jpeg">
+  <img src="milky-photo-5.jpeg">
+  <img src="milky-photo-6.jpeg">
+</div>
+
+<section class="message">
+  <h2>🌸 A Wish For You 🌸</h2>
+  <p>
+    May this new year of your life bring
+    endless smiles, exciting adventures,
+    beautiful friendships and countless
+    reasons to be happy.
+  </p>
+  <h1>Happy Birthday Milky! 🎂</h1>
+</section>
+
+<footer>
+  Made with 💗 just for Milky
+  <p>✨ Keep shining forever ✨</p>
+</footer>
+
+<script>
+function showLetter() {
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
+  letter.scrollIntoView({ behavior: "smooth" });
+}
+
+function celebrate() {
+  for (let i = 0; i < 60; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["💗","💖","💕","✨","🎉"][
+      Math.floor(Math.random()*5)
+    ];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15+Math.random()*25)+"px";
+    heart.style.animationDuration = (3+Math.random()*4)+"s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(),7000);
+  }
+}
+</script>
+
+</body>
+</html>
